@@ -1,6 +1,7 @@
 To update the data transfer protocol, we need to do two things:
 
 1.) Update the routers in backend/api/routers/ for FastAPI to use the new protocol (these will update the responses).
+
 2.) Update frontend/src/services/api/dataClient.js in the frontend to decode the data types from the API responses.
 
 dataClient.js has the following functions currently implemented:
