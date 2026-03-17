@@ -7,6 +7,7 @@ Frontend Tasklist:
 - [ ] Enable plotting of markers for things like lightning strikes, storm reports, etc.
 - [x] Offer the ability to color the markers and text based upon thresholds (colormaps for number-based value).  This may be an APGL pull request.
 - [x] Figure out how to plot geometric data within the APGL framework (watch boxes, warning boxes, track lines, etc.)
+- [ ] Start making frames instantly available to view even though data is still coming in.
 
 Backend Tasklist:
 - [ ] Serve some surface meteorology data, with the ability to do binning/windowing of the dataset.
