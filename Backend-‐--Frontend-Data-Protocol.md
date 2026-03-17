@@ -1,6 +1,11 @@
 
 **Q: How should we go about sending data efficiently from the backend to the frontend?**
 
+Goals:
+
+- Have data service be fast.
+- Have data size be small.
+
 We have three different data types:
 
 1.) Gridded (satellite imagery, radar mosaics, analysis grids, forecast grids)
@@ -11,8 +16,7 @@ We have three different data types:
 
 Can send these as an "application/octet-stream" for the `media_type` in the response.  `content` will be the data/generator.  Can also send `headers` to the frontend to help us understand how to decompress the data.
 
-## General Thoughts on Data Serving
-
+## Proposed Strategy
 ### Gridded Data
 
 - Gridded data would be best saved in ZARR format.  This way we can stream ZARR chunks to the frontend.
