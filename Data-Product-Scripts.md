@@ -46,6 +46,7 @@ A product library script contains a dictionary that is exported by default.  Thi
    data_keys: ['variable_name1', 'variable_name2', 'variable_name3'],
    make_layers(data, grid) {
        ... APGL code to generate plot layers, colorbars, contour labels, data sampler ...
+
        return layers, colorbars, sampler
    }
 ```
