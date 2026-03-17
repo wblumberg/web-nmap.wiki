@@ -1,6 +1,5 @@
-# Data Protocol Strategy
 
-How should we go about sending data efficiently from the backend to the frontend?
+Q: How should we go about sending data efficiently from the backend to the frontend?
 
 We have three different data types:
 1.) Gridded (satellite imagery, radar mosaics, analysis grids, forecast grids)
