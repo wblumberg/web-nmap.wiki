@@ -1,6 +1,6 @@
 On the level of the backend (data ingest layer), we need to be processing the data in a way that the API can access exactly what we need as fast as we can.
 
-## Gridded data from GRIB2
+## Gridded data from different sources
 
 GRIB2/NetCDF -> Zarr conversions for a specific set of GRIB2/NetCDF data.  This will mean that we need to extract the grid information for this data and include it in the Zarr data.  If we are doing ensemble data processing, we may want to do more post processing of the data.  For example:
 
