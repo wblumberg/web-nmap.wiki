@@ -1,12 +1,15 @@
 
-Q: How should we go about sending data efficiently from the backend to the frontend?
+**Q: How should we go about sending data efficiently from the backend to the frontend?**
 
 We have three different data types:
+
 1.) Gridded (satellite imagery, radar mosaics, analysis grids, forecast grids)
+
 2.) Point (surface obs, VADs, aircraft reports, ship, lightning)
+
 3.) Geometric (watch/warning boxes, spaghetti contours, cyclone tracks, aircraft tracks)
 
-Can send these as an "application/octet-stream" for the media_type in the response.  Content will be the data/generator.  Can also send headers to the frontend to help us understand how to decompress the data.
+Can send these as an "application/octet-stream" for the `media_type` in the response.  `content` will be the data/generator.  Can also send `headers` to the frontend to help us understand how to decompress the data.
 
 ## General Thoughts on Data Serving
 
@@ -55,7 +58,7 @@ for (let i = 0; i < n; i++) {
 - Send the data using a StreamingResponse to send individual chunks of the data.  
 
 
-### Ideas for sending geometric data types.
+### Ideas for sending geometric data types:
 
 - Use one binary feature protocol.  Here's a proposed structure:
 ```
@@ -75,7 +78,7 @@ uint16 properties_length_bytes
 [properties blob]
 ```
 
-- Use Delta Encoded Polygons interleaved (need to verify this is a good technique)?  For example:
+- Use Delta Encoded Polygons interleaved to send coordinates (need to verify this is a good technique)?  For example:
 
 ```python
 lat_q = np.round((lat + 90) * 100).astype(np.int32)
@@ -97,3 +100,27 @@ Properties can be sent as JSON, and need to be kept small:
   "issue_time": 1710000000
 }
 ```
+
+For a ensemble spaghetti contours, we can use a structure like this:
+
+When a batch of data is requested (contours for a single time), we can set the header to have metadata:
+
+```
+Header:
+  contour_value = 5400
+  level = 500mb
+  time = t
+```
+
+Each feature could look like this:
+
+```
+uint8 member_id
+uint16 n_lines
+For each line:
+    uint16 n_verticies
+    int16 dlat[n]
+    int16 dlon[n]
+```
+
+
