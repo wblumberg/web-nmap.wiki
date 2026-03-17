@@ -13,7 +13,7 @@ Can send these as an "application/octet-stream" for the `media_type` in the resp
 
 ## General Thoughts on Data Serving
 
-### Ideas for serving gridded data:
+### Gridded Data
 
 - Gridded data would be best saved in ZARR format.  This way we can stream ZARR chunks to the frontend.
 - Need to maximize data compression when sending the grid - we can do this by scaling the data and transforming it into an int16 data type.  Let's use a scale factor and offset to do this and send that information along with the ZARR chunks.
@@ -21,7 +21,7 @@ Can send these as an "application/octet-stream" for the `media_type` in the resp
 - A recommendation is to serve compressed chunk bytes directory and avoid doing the decompression in Python.
 - Can do caching for the chunks?
 
-### Ideas for serving point data:
+### Point Data
 
 - Instead of serving the data using JSON, we should do some additional encoding of the data before sending it.  For example: 1) We can send the lat/lon points as unsigned int16 by adding 90 to all latitudes (so the range is now 0 - 180), and adding 180 to all longitudes (so the range is from 0 - 360).  This is much like how the binary data was processed in NMAP2.  We can also multiply each value by a certain number (100 for lat and lon, 10 for other types).  If we can also send unsigned integers, this will also increase compression.  This will help compress the data further, and we can send it by bytes.  A recommendation is:
 
@@ -58,7 +58,7 @@ for (let i = 0; i < n; i++) {
 - Send the data using a StreamingResponse to send individual chunks of the data.  
 
 
-### Ideas for sending geometric data types:
+### Geometric Data
 
 - Use one binary feature protocol.  Here's a proposed structure:
 ```
