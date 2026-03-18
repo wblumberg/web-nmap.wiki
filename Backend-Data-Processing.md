@@ -17,10 +17,26 @@ GRIB2/NetCDF -> Zarr conversions for a specific set of GRIB2/NetCDF data.  This 
 
 We will want to keep our naming conventions consistent so the product scripts don't get all funky with it.  The post processing could be done using the MRI machine.
 
+Created a module to support these calculations by using Dask/Xarray: `backend/processing/ens_postprocessing.py`
+
+Would like to process the following data sources (at a minimum):
+
+| Model     | Cycle Times        | Members | Application         | Range   | ∆x       |
+|-----------|--------------------|---------|---------------------|---------|----------|
+| ECMWF IFS | 00z, 06z, 12z, 18z | 1       | Global/Synoptic     | 15 days | ~ 9 km   |
+| ECMWF ENS | 00z, 06z, 12z, 18z | 50      | Global/Synoptic     | 15 days | ~ 9 km   |
+| GFS       | 00z, 06z, 12z, 18z | 1       | Global/Synoptic     | 16 days | 0.25 deg |
+| GEFS      | 00z, 06z, 12z, 18z | 21      | Global/Synoptic     | 16 days | 0.25 deg |
+| HREF      | 00z, 12z           | 10      | Convection Allowing | 48 hrs  | 3 km     |
+| RRFS      | Hourly             | 1       | Convection Allowing | 84 hrs  | 3 km     |
+| REFS      | 00z, 06z, 12z, 18z | 5       | Convection Allowing | 60 hrs  | 3 km     |
+
 ## Point data from different sources
 
-We need to put the point data in a good format that is easily accessible.  Maybe Parquet?
+Decided on an SQL database, which allows for very rapid filtering (from my timing tests).
+
+Script to add observations (lightning and GEMPAK surface files) to the SQL database: `backend/processing/obs2sql.py`.  Retrieval of observations is extremely fast.
 
 ## Geometry data from different sources
 
-I have no idea how to store this.
+I have no idea how to store this.  Maybe SQL?
