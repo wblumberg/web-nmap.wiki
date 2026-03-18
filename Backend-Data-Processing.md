@@ -33,9 +33,9 @@ Would like to process the following data sources (at a minimum):
 
 ## Point data from different sources
 
-Decided on an SQL database, which allows for very rapid filtering (from my timing tests).
+Decided on an SQL database, which allows for very rapid filtering (from my timing tests).  Retrieval of observations is extremely fast.
 
-Script to add observations (lightning and GEMPAK surface files) to the SQL database: `backend/processing/obs2sql.py`.  Retrieval of observations is extremely fast.
+Script to add observations (lightning and GEMPAK surface files) to the SQL database: `backend/processing/obs2sql.py`.  
 
 ## Geometry data from different sources
 
