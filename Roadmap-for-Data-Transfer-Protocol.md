@@ -16,3 +16,5 @@ export async function fetchLSRs(key, opts = {});
 ```
 
 We need to generalize these to include geometries, images, and points.  By decoding the headers from each of these responses, we will know what to do with the data.  The directory services/decoders and services/api will be useful here.
+
+Suggestions: Use Google's ProtocolBuffer to transmit the data we want to send.  Seems pretty straightforward to implement.
