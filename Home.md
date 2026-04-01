@@ -24,3 +24,4 @@ Backend Tasklist:
 - [ ] Set up a specialized protocol for fast serving gridded (MRMS grids, mesoanalysis, forecast), point (ship, aircraft, ASOS), contour (500-mb 540 dam height from members), and geometric data sources (watch boxes, warnings, MDs, aircraft tracks).  Currently the API is slow to load in a large dataset using JSONResponses.
 - [ ] Experiment with Parquet for serving point data.
 - [ ] Find out how to store GOES data in one Zarr data and serve channels and products from it (e.g., Ch2, Ch8, Ch13, CAPE, etc. at a single time stamp).  
+- [ ] Figure out how to store MRMS data in one Zarr data per time and serve products from it as individual grids (e.g., RALA, MESH, POSH, RotTrack).
