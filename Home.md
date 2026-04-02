@@ -28,7 +28,7 @@ Backend Tasklist:
 - [ ] Experiment with Parquet for serving point data.
 - [ ] Find out how to store GOES data in one Zarr data and serve channels and products from it (e.g., Ch2, Ch8, Ch13, CAPE, etc. at a single time stamp).  
 - [ ] Figure out how to store MRMS data in one Zarr data per time and serve products from it as individual grids (e.g., RALA, MESH, POSH, RotTrack).
-- [ ] Set up backend to serve metadata about each data source to the frontend. For example, a description of the data source, where it came from, any nuances.  There was something I forgot about this that I wanted to include in the metadata.
+- [ ] Set up backend to serve metadata about each data source to the frontend. For example, a description of the data source, the default number of data frames to show when you load it into the timeline (2 days?) and how many data frames are automatically selected for the loop (10 frames or all?).  Also time matching rules?
 
 Data Store Tasklist:
 - [x] Set up HREF processing scripts on MRI (as of 4/1/2026 href members are being stored, but href_ensemble isn't being created).
