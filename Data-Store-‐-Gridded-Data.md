@@ -145,7 +145,7 @@ flowchart LR
 
     subgraph Output["**Final Storage**"]
         style Output fill:#ffe5b4,stroke:#333,stroke-width:1px
-        Zarr["Combined Zarr Store<br>(SHARPLIB, OZO, PRES, SFCVAR, SFCOA)"]
+        Zarr["Combined Zarr Store<br>(SHARPLIB, OZO, PRES, SFC, SFCOA)"]
     end
 
     %% Connections from Inputs to Derived
