@@ -7,6 +7,55 @@ Main idea of this endpoint is to access point data and serve it to the frontend.
 3. Using only the observation for a single site that has the most data.
 4. The ability to compute the age of an observation (e.g., lightning strike age) relative to a given timestamp.
 
+```mermaid
+flowchart LR
+    subgraph Data Sources
+        AirNow["AirNow API"]
+        LSRs["Local Storm Reports (LSRs)"]
+        SynopticAPI["Synoptic API"]
+        ShipObs["Ship Obs."]
+        METARs["METARs"]
+        NEXRADVAD["NEXRAD VAD Winds"]
+        Lightning["LDM Lightning Strikes"]
+        Recon["Recon. Observations"]
+        Scatt["KNMI Scatterometer Data"]
+    end
+
+    subgraph Database["Centralized TimescaleDB"]
+        SurfaceObs["MESONET"]
+        StormReports["LSR"]
+        ShipData["SHIP"]
+        METARTable["METAR"]
+        RadarVAD["VADWINDS"]
+        LightningTable["LIGHTNING"]
+        ReconTable["RECON"]
+        AirNowTable["AIRNOW"]
+        ScatTable["SCAT"]
+    end 
+
+    %% Connect data sources to tables
+    AirNow --> AirNowTable
+    LSRs --> StormReports
+    SynopticAPI --> SurfaceObs
+    ShipObs --> ShipData
+    METARs --> METARTable
+    NEXRADVAD --> RadarVAD
+    Lightning --> LightningTable
+    Recon --> ReconTable
+    Scatt --> ScatTable
+
+    %% All tables are inside one database
+    Database --> SurfaceObs
+    Database --> StormReports
+    Database --> ShipData
+    Database --> METARTable
+    Database --> RadarVAD
+    Database --> LightningTable
+    Database --> ReconTable
+    Database --> AirNowTable
+    Database --> ScatTable
+```
+
 ## Air Now Stations
 
 Ingest the AirNow data into my SQL Database.
