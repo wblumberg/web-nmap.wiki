@@ -129,7 +129,7 @@ The script to develop this Zarr store from GRIB2 is at `meso:/home/gblumberg/ing
 
 A complicating factor of the GOES Imagery being hosted via API to the WebNMAP frontend is that the GOES imagery has a deeper structure than other data sources:
 
-.
+```
 ├── GOES-E/
 │   ├── FullDisk
 │   ├── CONUS/
@@ -148,6 +148,7 @@ A complicating factor of the GOES Imagery being hosted via API to the WebNMAP fr
     ├── CONUS
     ├── Meso1
     └── Meso2
+```
 
 However, while doing this I realized that GOES-E and GOES-W can be individual data sources.  The FullDisk, CONUS, Meso1, Meso2 could fall under product groups, while the individual dataProducts scripts could link to the different channels or products we want to plot.  We would just need to pass the product group to the API to retrieve the data.  This might get a little messy though.
 
