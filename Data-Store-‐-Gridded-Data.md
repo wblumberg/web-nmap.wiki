@@ -39,8 +39,8 @@ flowchart LR
 
     J --> K[Output:<br/>DATETIME.href_ensemble.zarr]
 
-    style A fill:#1111ff
-    style K fill:#2222ff
+    style A fill:#ADD8E6
+    style K fill:#ADD8E6
 ```
 ### GEFS 
 
@@ -63,6 +63,9 @@ flowchart LR
 
     M --> N[grids.zarr]
     M --> O[contours.geojson or<br/> contours.pbf]
+    style A fill:#ADD8E6
+    style N fill:#ADD8E6
+    style O fill:#ADD8E6
 ```
 
 ### ECMWF Ensemble
@@ -89,6 +92,11 @@ flowchart LR
     M --> N[grids.zarr]
     M --> O[contours.geojson or<br/> contours.pbf]
     M --> R[tracks.geojson]
+
+    style A fill:#ADD8E6
+    style N fill:#ADD8E6
+    style O fill:#ADD8E6
+    style R fill:#ADD8E6
 ```
 
 ## Observed Grids
@@ -116,6 +124,42 @@ The script to develop this Zarr store from GRIB2 is at `meso:/home/gblumberg/ing
 ### GOES Imagery
 
 ### Hourly Mesoanalysis
+
+```mermaid
+flowchart LR
+    %% Column headers as bold text
+    subgraph Inputs["**Raw Inputs**"]
+        style Inputs fill:#cce5ff,stroke:#333,stroke-width:1px
+        RAPNative["RAP Native Grids"]
+        RAPPressure["RAP Pressure Grids"]
+        RAPSurface["RAP Surface Fields"]
+        SurfaceObs["Current Surface Observations"]
+    end
+
+    subgraph Derived["**Derived / Processing**"]
+        style Derived fill:#d4edda,stroke:#333,stroke-width:1px
+        SHARPLib["SHARPLib<br>Convection Indices, CAPE, CIN"]
+        OZO["OZO<br>QG Diagnostics"]
+        TwoDVAR["2D-VAR Analysis"]
+    end
+
+    subgraph Output["**Final Storage**"]
+        style Output fill:#ffe5b4,stroke:#333,stroke-width:1px
+        Zarr["Combined Zarr Store<br>(SHARPLIB, OZO, PRES, SFCVAR, SFCOA)"]
+    end
+
+    %% Connections from Inputs to Derived
+    RAPNative --> SHARPLib
+    RAPPressure --> OZO
+    RAPSurface --> TwoDVAR
+    SurfaceObs --> TwoDVAR
+
+    %% Connections from Derived to Output
+    SHARPLib --> Zarr
+    OZO --> Zarr
+    RAPPressure --> Zarr
+    TwoDVAR --> Zarr
+```
 
 ## Big Picture
 
