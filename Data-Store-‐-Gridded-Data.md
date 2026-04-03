@@ -1,25 +1,8 @@
 On the level of the backend (data ingest layer), we need to be processing the data in a way that the API can access exactly what we need as fast as we can.
 
-## Gridded data from different sources
+## Model Forecast Grids
 
-GRIB2/NetCDF -> Zarr conversions for a specific set of GRIB2/NetCDF data.  This will mean that we need to extract the grid information for this data and include it in the Zarr data.  If we are doing ensemble data processing, we may want to do more post processing of the data.  For example:
-
-- mean fields (e.g., mean 500 mb heights)
-- spread fields (e.g., std PMSL)
-- spaghetti contours (e.g., 70 F isodrosotherm)
-- probabilities (e.g., probability of STP>1)
-- decile plots (where on the grid 60% of the members displayed at least 0.01" of precip)
-- neighborhood probabilities for hourly windows (UH>75 m2/s2 in 1-hr, 4-hr, 24-hr windows)
-- max value (e.g., max reflectivity)
-- min value (e.g., min UH)
-- probability matched mean (PMM)
-- localized probability matched mean (LPMM)
-
-We will want to keep our naming conventions consistent so the product scripts don't get all funky with it.  The post processing could be done using the MRI machine.
-
-Created a module to support these calculations by using Dask/Xarray: `backend/processing/ens_postprocessing.py`
-
-Would like to process the following data sources (at a minimum):
+Would like to process the following model data sources (at a minimum):
 
 | Model     | Cycle Times        | Members | Application         | Range   | ∆x       |
 |-----------|--------------------|---------|---------------------|---------|----------|
@@ -105,6 +88,8 @@ flowchart LR
     M --> O[contours.geojson or<br/> contours.pbf]
 ```
 
+## Observed Grids
+
 ### MRMS
 
 I have written a script to store MRMS GRIB2 data from the LDM.  The GRIB2 data gets piped to the script from the LDM and is saved as a Zarr store.  The directory structure of these stores are:
@@ -125,12 +110,27 @@ I have written a script to store MRMS GRIB2 data from the LDM.  The GRIB2 data g
         
 The script to develop this Zarr store from GRIB2 is at `meso:/home/gblumberg/ingest/mrms/mrms_grb2zarr.py`. It requires the `mrms_catalog.csv` to interpret the GRIB2 parameter numbers.
 
-## Point data from different sources
+### GOES Imagery
 
-Decided on an SQL database, which allows for very rapid filtering (from my timing tests).  Retrieval of observations is extremely fast.
+### Hourly Mesoanalysis
 
-Script to add observations (lightning and GEMPAK surface files) to the SQL database: `backend/processing/obs2sql.py`.  
+## Big Picture
 
-## Geometry data from different sources
+GRIB2/NetCDF -> Zarr conversions for a specific set of GRIB2/NetCDF data.  This will mean that we need to extract the grid information for this data and include it in the Zarr data.  If we are doing ensemble data processing, we may want to do more post processing of the data.  For example:
 
-I have no idea how to store this.  Maybe SQL?
+- mean fields (e.g., mean 500 mb heights)
+- spread fields (e.g., std PMSL)
+- spaghetti contours (e.g., 70 F isodrosotherm)
+- probabilities (e.g., probability of STP>1)
+- decile plots (where on the grid 60% of the members displayed at least 0.01" of precip)
+- neighborhood probabilities for hourly windows (UH>75 m2/s2 in 1-hr, 4-hr, 24-hr windows)
+- max value (e.g., max reflectivity)
+- min value (e.g., min UH)
+- probability matched mean (PMM)
+- localized probability matched mean (LPMM)
+
+We will want to keep our naming conventions consistent so the product scripts don't get all funky with it.  The post processing could be done using the MRI machine.
+
+Created a module to support these calculations by using Dask/Xarray: `backend/processing/ens_postprocessing.py`
+
+Recommend contourpy for fast contouring to get spaghetti:  https://github.com/contourpy/contourpy
