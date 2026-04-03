@@ -68,7 +68,7 @@ Ingest the Local Storm Reports into my SQL Database.
 
 Use the command: `python -m backend.api.ingest.lsr_ingest`
 
-## Synoptic API Observations
+## Mesonet Observations
 
 Ingest the Synoptic API observations into the SQL Database.
 
