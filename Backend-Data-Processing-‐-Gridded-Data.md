@@ -56,8 +56,53 @@ flowchart LR
 
     J --> K[Output:<br/>DATETIME.href_ensemble.zarr]
 
-    style A fill:#e1f5fe
-    style K fill:#c8e6c9
+    style A fill:#1111ff
+    style K fill:#2222ff
+```
+### GEFS 
+
+```mermaid
+flowchart LR
+
+    A[Query NSSL THREDDS via OpenDAP] --> B[Load Member Data]
+
+    B --> C[Compute ensemble mean]
+    B --> D[Compute spread]
+    B --> E[Compute probabilities]
+    B --> F[Generate contours]
+
+    C --> L[Assemble outputs]
+    D --> L
+    E --> L
+    F --> L
+
+    L --> M[Write dataset<br/>YYYYMMDDCC_fhr.gefs_ensemble/]
+
+    M --> N[grids.zarr]
+    M --> O[contours.geojson or<br/> contours.pbf]
+```
+
+### ECMWF Ensemble
+
+```mermaid
+flowchart LR
+
+    A[Query dynamical.org Zarr] --> B[Load Member Data]
+
+    B --> C[Compute ensemble mean]
+    B --> D[Compute spread]
+    B --> E[Compute probabilities]
+    B --> F[Generate contours]
+
+    C --> L[Assemble outputs]
+    D --> L
+    E --> L
+    F --> L
+
+    L --> M[Write dataset<br/>YYYYMMDDCC_fhr.ecmwf_ensemble/]
+
+    M --> N[grids.zarr]
+    M --> O[contours.geojson or<br/> contours.pbf]
 ```
 
 ### MRMS
