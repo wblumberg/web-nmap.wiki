@@ -44,6 +44,8 @@ flowchart LR
 ```
 ### GEFS 
 
+I do not yet have this data pipeline working yet, but I have been able to read in all of the members from the GEFS.  I calculated the mean, and it seems pretty fast.  
+
 ```mermaid
 flowchart LR
 
@@ -69,6 +71,8 @@ flowchart LR
 ```
 
 ### ECMWF Ensemble
+
+This data pipeline has not been implemented yet.
 
 ```mermaid
 flowchart LR
@@ -122,6 +126,30 @@ I have written a script to store MRMS GRIB2 data from the LDM.  The GRIB2 data g
 The script to develop this Zarr store from GRIB2 is at `meso:/home/gblumberg/ingest/mrms/mrms_grb2zarr.py`. It requires the `mrms_catalog.csv` to interpret the GRIB2 parameter numbers.
 
 ### GOES Imagery
+
+A complicating factor of the GOES Imagery being hosted via API to the WebNMAP frontend is that the GOES imagery has a deeper structure than other data sources:
+
+.
+├── GOES-E/
+│   ├── FullDisk
+│   ├── CONUS/
+│   │   ├── Channel1
+│   │   ├── Channel2
+│   │   ├── ...
+│   │   ├── Channel15
+│   │   ├── Product1
+│   │   ├── Product2
+│   │   ├── ...
+│   │   └── ProductN
+│   ├── Meso1
+│   └── Meso2
+└── GOES-W/
+    ├── FullDisk
+    ├── CONUS
+    ├── Meso1
+    └── Meso2
+
+However, while doing this I realized that GOES-E and GOES-W can be individual data sources.  The FullDisk, CONUS, Meso1, Meso2 could fall under product groups, while the individual dataProducts scripts could link to the different channels or products we want to plot.  We would just need to pass the product group to the API to retrieve the data.  This might get a little messy though.
 
 ### Hourly Mesoanalysis
 
