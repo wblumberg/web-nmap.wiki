@@ -31,6 +31,55 @@ Would like to process the following data sources (at a minimum):
 | RRFS      | Hourly             | 1       | Convection Allowing | 84 hrs  | 3 km     |
 | REFS      | 00z, 06z, 12z, 18z | 5       | Convection Allowing | 60 hrs  | 3 km     |
 
+### HREF
+
+Currently have a data processing pipeline running on MRI.  Below is the flowchart diagram for this pipeline:
+
+```mermaid
+flowchart LR
+
+    A[Start: Define MODEL list] --> B{More MODELs?}
+
+    B -->|Yes| C[Set MODEL]
+    C --> D[Run download_hrefnssl_models.py]
+    D --> E[Download member from NSSL THREDDS]
+
+    E --> F[Run convert_hrefm2gem.sh]
+    F --> G[Add member to Zarr store]
+
+    G --> B
+
+    B -->|No| H[All members available in<br/>data/zarr/DATETIME.href_members]
+
+    H --> I[Run build_href.py]
+    I --> J[Generate postprocessed HREF grids]
+
+    J --> K[Output:<br/>DATETIME.href_ensemble.zarr]
+
+    style A fill:#e1f5fe
+    style K fill:#c8e6c9
+```
+
+### MRMS
+
+I have written a script to store MRMS GRIB2 data from the LDM.  The GRIB2 data gets piped to the script from the LDM and is saved as a Zarr store.  The directory structure of these stores are:
+
+```
+/data/
+└── /store/
+    └── /grid/
+        └── /mrms/
+            ├── /MergedBaseReflectivityQC/
+            │   └── data_YYYYMMDD.HHMMSS.zarr
+            ├── /RotationTrack60min/
+            │   └── data_YYYYMMDD.HHMMSS.zarr
+            ├── /PrecipFlag/
+            │   └── data_YYYYMMDD.HHMMSS.zarr
+            └── ...
+```
+        
+The script to develop this Zarr store from GRIB2 is at `meso:/home/gblumberg/ingest/mrms/mrms_grb2zarr.py`. It requires the `mrms_catalog.csv` to interpret the GRIB2 parameter numbers.
+
 ## Point data from different sources
 
 Decided on an SQL database, which allows for very rapid filtering (from my timing tests).  Retrieval of observations is extremely fast.
