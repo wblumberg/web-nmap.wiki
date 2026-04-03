@@ -75,17 +75,20 @@ flowchart LR
     B --> C[Compute ensemble mean]
     B --> D[Compute spread]
     B --> E[Compute probabilities]
+    B --> P[Cyclone tracks]
     B --> F[Generate contours]
 
     C --> L[Assemble outputs]
     D --> L
     E --> L
     F --> L
+    P --> L
 
     L --> M[Write dataset<br/>YYYYMMDDCC_fhr.ecmwf_ensemble/]
 
     M --> N[grids.zarr]
     M --> O[contours.geojson or<br/> contours.pbf]
+    M --> R[tracks.geojson]
 ```
 
 ## Observed Grids
