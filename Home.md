@@ -18,7 +18,7 @@ Frontend Tasklist:
 
 Backend Tasklist:
 - [x] Serve some surface meteorology data, with the ability to do binning/windowing of the dataset.
-- [ ] Set up the serving of MRMS data to do testing with it.
+- [x] Set up the serving of MRMS data to do testing with it. (see meso:/home/gblumberg/ingest/mrms/mrms_grb2zarr.py)
 - [x] Set up API metrics to monitor how long it takes to make API requests from the frontend - this way we can keep track of where we need to optimize our data.
 - [x] Set up API to serve GOES CONUS data (currently only serving Channel 2, 9, and 13; VIS, UPPER WV, IR).
 - [x] Determine a specialized protocol for fast serving datasets.
