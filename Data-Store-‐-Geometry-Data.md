@@ -1,1 +1,7 @@
-Test
+So, there are a number of ways I could incorporate this that I've been exploring.  First of all, the NWS CAP API allows one to ingest the advisories, watches, and warnings (see https://api.weather.gov/).
+
+One of the complicating factors for this API and dissemination strategy is that the individual postings are split up by CWA.  While this isn't an issue for CWA-dependent products (e.g., warning polygons), it is an issue for products that cross multiple CWAs, such as Tornado and Severe Thunderstorm Watches.  One such solution is to use the metadata in the VTEC tag (Valid Event Time Coding; https://www.weather.gov/bmx/vtec) to determine if the alert is a new one, a continuing one, an updated one, or canceled, etc.  I also suggest that when storing the watches and warnings (which is kind of what's currently occupying the "geometry" data type) we use the county FIPS codes to serve the outlines of the watches and warnings.  
+
+This will require an ingest script that will take into account all of the nuances of the CAP API and store the data into a TimescaleDB.  The retrieval will give us the data products valid (e.g., Tornado Warnings/SVR Warnings) that we request for a specific time.  We want to return MultiPolygons and Polygons.
+
+It'd be a good idea to store the county geometry data in a separate database so I can use the PostGIS features to pull the correct geometries.
