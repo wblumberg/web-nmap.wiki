@@ -4,7 +4,7 @@ This program is inspired by the NMAP2 framework, and we're needing to incorporat
 
 We'll use the APGL framework to do all the plotting of data and stay away from the maplibre-gl instance in the program.  This way we can keep things encapsulated.
 
-**Perhaps we can construct the RawScalarField, RawVectorField, etc. when that data gets received by the frontend and use APGL's computation operands to implement a scale factor and offset that is delivered by the backend with each grid.  Would simplify the data product scripts.**
+**NOTE: Perhaps we can construct the RawScalarField, RawVectorField, etc. when that data gets received by the frontend and use APGL's computation operands to implement a scale factor and offset that is delivered by the backend with each grid.  Would simplify the data product scripts.**
 
 ## New Framework - Product Library Scripts
 
