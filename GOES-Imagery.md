@@ -1,3 +1,23 @@
+Wanting to create Sandwich plots with IR and Visible data.  Google has indicated that SatPy can do this with GOES ABI L1 images, like those that comes off of the LDM:
+
+```python
+# Conceptual Example using Satpy
+from satpy import Scene
+import glob
+
+# Load VIS (0.64um) and IR (10.3um) channels
+files = glob.glob('OR_ABI-L1b-RadC-M3C02_G16*.nc') + \
+        glob.glob('OR_ABI-L1b-RadC-M3C13_G16*.nc')
+
+scn = Scene(reader='abi_l1b', filenames=files)
+scn.load(['sandwich']) # Load pre-defined sandwich composite
+scn.show('sandwich')
+```
+
+See the SatPy Documentation for the composite satellite plots: https://satpy.readthedocs.io/en/stable/composites.html
+
+Some discussion with AI trying to understand the limits of AutumnPlot-GL and why it is having trouble plotting Visible GOES Imagery:
+
 Now I have a thorough picture of the codebase. Let me put together a comprehensive explanation.
 
 ---
