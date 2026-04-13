@@ -16,15 +16,11 @@ scn.show('sandwich')
 
 See the SatPy Documentation for the composite satellite plots: https://satpy.readthedocs.io/en/stable/composites.html
 
-Some discussion with AI trying to understand the limits of AutumnPlot-GL and why it is having trouble plotting Visible GOES Imagery:
-
-Now I have a thorough picture of the codebase. Let me put together a comprehensive explanation.
-
 ---
 
 ## The GPU Texture Size Problem with GOES Visible Data
 
-This is a genuinely interesting and well-understood GPU limitation. Let me break it down carefully.
+AI Responses: This is a genuinely interesting and well-understood GPU limitation. Let me break it down carefully.
 
 ---
 
