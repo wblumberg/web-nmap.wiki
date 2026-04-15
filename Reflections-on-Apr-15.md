@@ -26,6 +26,8 @@ While experimenting with the frontend, I've noticed a number of areas where poss
 
 7. The timeline on the Data Source Manager should be showing the default time window for that source.  It's not doing that right now.
 
+8. Update the default zoom on the US when the map loads.
+
 ## Testing
 
 1. Need to test how well the watchdog on the API works at sending the app information about new datasets.  We need to develop logic that will take this, download the data, and append it to the loop, meanwhile dropping old loop frames.
