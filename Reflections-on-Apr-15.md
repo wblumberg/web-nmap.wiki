@@ -28,6 +28,10 @@ While experimenting with the frontend, I've noticed a number of areas where poss
 
 8. Update the default zoom on the US when the map loads.
 
+## Possible features
+
+1. Include a product description to be shown on the dataSelector.  Could also include information about the colors used, what type of contours, a sample station diagram, a sample colorbar, the color outline for a watch/warning, etc.  This way the user has an idea of what kind of colors each product creates and if there are any clashing colors.
+
 ## Testing
 
 1. Need to test how well the watchdog on the API works at sending the app information about new datasets.  We need to develop logic that will take this, download the data, and append it to the loop, meanwhile dropping old loop frames.
