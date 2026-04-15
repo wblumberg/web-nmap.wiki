@@ -11,9 +11,9 @@ Frontend Tasklist:
 - [x] Got the Geostationary Satellite data plotting via the develop branch of AutumnPlot-GL.
 - [x] Get the logic for the auto-update capabilities working (e.g., auto-update the satellite loop or observed data).
 - [x] The develop branch of AutumnPlot-GL breaks the contour plotting and labeling in the app.  I don't know why.  Need to resolve this.
-- [ ] Experiment with the time-matching.  I think this would be best if I had the contouring working - could do a contour analysis and satellite plot.
+- [x] Experiment with the time-matching.  I think this would be best if I had the contouring working - could do a contour analysis and satellite plot.
 - [ ] Enable the ability to label frames as "bad" so the looper skips them.
-- [ ] Create a slider in the GUI to alter the loop speeds.
+- [x] Create a slider in the GUI to alter the loop speeds.
 
 
 Backend Tasklist:
@@ -34,14 +34,14 @@ Data Store Tasklist:
 - [x] Set up HREF processing scripts on MRI (as of 4/1/2026 href members are being stored, but href_ensemble isn't being created).
 - [x] Ingest netCDF satellite imagery from LDM.
 - [ ] Regular conversion of satellite netCDF to zarr store.
-- [ ] Ingest MRMS GRIB2 datasets from LDM.  MRMS datasets have various frequencies: 1-min, 2-min, 5-min, 10-min, 15-min, 30-min, 60-min.
-- [ ] Regular conversion of MRMS GRIB2 datasets to Zarr store (connect to LDM).
-- [ ] Conversion of mesoanalysis grids and storage in Zarr store.
+- [x] Ingest MRMS GRIB2 datasets from LDM.  MRMS datasets have various frequencies: 1-min, 2-min, 5-min, 10-min, 15-min, 30-min, 60-min.
+- [x] Regular conversion of MRMS GRIB2 datasets to Zarr store (connect to LDM).
+- [x] Conversion of mesoanalysis grids and storage in Zarr store.
     - [x] SHARPlib processing
-    - [ ] OZO processing
-    - [ ] PRES processing
-    - [ ] SFCOA processing
-    - [ ] SFC processing
+    - [x] OZO processing
+    - [x] PRES processing
+    - [x] SFCOA processing
+    - [x] SFC processing
 - [x] Ingest METAR data from LDM and convert to temporary format for serving via API.
 - [x] Ingest AIRQ data and convert to temporary format for serving via API.
 - [x] Ingest LTNG data and convert to format for serving in API.
