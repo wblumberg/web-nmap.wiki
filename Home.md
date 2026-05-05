@@ -16,6 +16,7 @@ Frontend Tasklist:
 - [x] Create a slider in the GUI to alter the loop speeds.
 - [ ] Fix times in title so they are unique to each dataset (for example, mesoanalysis should only be hourly, while satellite is 5 min).
 - [ ] Design a basemap editor so the user can configure the underlying basemap (e.g., mercator/globe, add highways, locations, change county outlines, etc.)
+- [ ] Update active sources list to be more informative about the data products being plotted.
 
 Backend Tasklist:
 - [x] Serve some surface meteorology data, with the ability to do binning/windowing of the dataset.
@@ -35,6 +36,7 @@ Backend Tasklist:
 - [ ] Add in SynopticAPI data source.
 - [ ] Add in VAD data source.
 - [ ] Add in aircraft recon data source.
+- [ ] Be able to serve more than one type of warning or watch per request.  This will help us compress product scripts.
 
 Data Store Tasklist:
 - [x] Set up HREF processing scripts on MRI (as of 4/1/2026 href members are being stored, but href_ensemble isn't being created).
