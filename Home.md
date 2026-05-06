@@ -18,7 +18,7 @@ Frontend Tasklist:
 - [ ] Design a basemap editor so the user can configure the underlying basemap (e.g., mercator/globe, add highways, locations, change county outlines, etc.)
 - [ ] Update active sources list to be more informative about the data products being plotted.
 - [ ] Revise the way that forecast grids get sent/received.  Right now we're still using the ProtocolBuffer, which is slow.  We could be doing this much faster by sending the compressed Zarr chunks over HTTP.
-- [ ] Fix bug where the frames get out of order (increasing time ordinal gets broken) when auto-updating occurs.
+- [ ] Fix bug where the frames get out of order (increasing time ordinal gets broken) when auto-updating occurs and we are looping.
 
 Backend Tasklist:
 - [x] Serve some surface meteorology data, with the ability to do binning/windowing of the dataset.
