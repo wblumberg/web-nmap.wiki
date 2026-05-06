@@ -17,6 +17,7 @@ Frontend Tasklist:
 - [ ] Fix times in title so they are unique to each dataset (for example, mesoanalysis should only be hourly, while satellite is 5 min).
 - [ ] Design a basemap editor so the user can configure the underlying basemap (e.g., mercator/globe, add highways, locations, change county outlines, etc.)
 - [ ] Update active sources list to be more informative about the data products being plotted.
+- [ ] Revise the way that forecast grids get sent/received.  Right now we're still using the ProtocolBuffer, which is slow.  We could be doing this much faster by sending the Zarr chunks over HTTP.
 
 Backend Tasklist:
 - [x] Serve some surface meteorology data, with the ability to do binning/windowing of the dataset.
