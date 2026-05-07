@@ -1,3 +1,5 @@
+# Data Storage - TimescaleDB
+
 Tests show that the TimescaleDB is a really efficient method of storing and retrieving point data.  The retrieval and storage is fast.  Currently, I am trying to set up an ingest to insert multiple point data types into the system.
 
 Main idea of this endpoint is to access point data and serve it to the frontend.  Some primary capabilities this endpoint should have:
