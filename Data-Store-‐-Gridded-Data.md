@@ -1,6 +1,6 @@
 On the level of the backend (data ingest layer), we need to be processing the data in a way that the API can access exactly what we need as fast as we can.
 
-# Data Storage: Zarr
+# Data Storage - Zarr
 
 Since we are moving from sending grids over ProtocolBuffers to sending Zarr arrays over HTTP (which is faster, because we can take advantage of the compression used to store the data on the disk), we have to have some standard architecture:
 
