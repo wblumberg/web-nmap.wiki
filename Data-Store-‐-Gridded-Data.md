@@ -1,5 +1,14 @@
 On the level of the backend (data ingest layer), we need to be processing the data in a way that the API can access exactly what we need as fast as we can.
 
+## How to store Zarr:
+
+Since we are moving from sending grids over ProtocolBuffers to sending Zarr arrays over HTTP (which is faster, because we can take advantage of the compression used to store the data on the disk), we have to have some standard architecture:
+
+1.) Format: Always zarr v2.
+2.) Dtype: Use the smallest type that fits.
+3.) Compression: Blosc + bitshuffle (different for uint vs. float).
+4.) Chunk Shape: Enables a fast path to send raw bytes for each grid (1, nj, ni) or (nj, ni).
+
 ## Model Forecast Grids
 
 Would like to process the following model data sources (at a minimum):
@@ -42,9 +51,20 @@ flowchart LR
     style A fill:#ADD8E6
     style K fill:#ADD8E6
 ```
+
+_Scripts activated by CRON_:
+
+`~/download_nomads_models.sh` -> `/home/gblumberg/download_hrefnssl_models.py` -> `/home/gblumberg/convert_hrefm2gem.sh`
+
+`~/download_nssl_models.sh` -> `/home/gblumberg/Code/models4gempak/get_nssl_model.py` -> `/home/gblumberg/convert_hrefm2gem.sh`
+
+`~/postprocess_href.sh` -> `~/Code/ModelDataStore/build_href.py` 
+
+
+
 ### GEFS 
 
-I do not yet have this data pipeline working yet, but I have been able to read in all of the members from the GEFS.  I calculated the mean, and it seems pretty fast.  
+This data pipeline has been prototyped (no contours are being created).
 
 ```mermaid
 flowchart LR
@@ -61,7 +81,7 @@ flowchart LR
     E --> L
     F --> L
 
-    L --> M[Write dataset<br/>YYYYMMDDCC_fhr.gefs_ensemble/]
+    L --> M[Write dataset<br/>YYYYMMDDCC.gefs_ensemble.zarr/]
 
     M --> N[grids.zarr]
     M --> O[contours.geojson or<br/> contours.pbf]
@@ -70,9 +90,14 @@ flowchart LR
     style O fill:#ADD8E6
 ```
 
+The flow chart has not been updated yet.
+
+Currently stored on Meso under `~/scratch/nssl_gefs/process_gefs.py`.  Contours are not being created - only the zarr store.
+
+
 ### ECMWF Ensemble
 
-This data pipeline has not been implemented yet.
+This data pipeline has been prototyped (no contours are being created).
 
 ```mermaid
 flowchart LR
@@ -102,6 +127,11 @@ flowchart LR
     style O fill:#ADD8E6
     style R fill:#ADD8E6
 ```
+
+The flow chart has not been updated yet.
+
+Currently stored on Meso under `~/scratch/dynamical_ecens/process_ecens.py`.  Contours are not being created - only the zarr store.  This uses the zarr store (only 00 UTC) hosted by dynamical.org.
+
 
 ## Observed Grids
 
