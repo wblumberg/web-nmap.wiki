@@ -94,4 +94,6 @@ Not yet implemented.
 
 Not yet implemented.
 
+# How data is sent:
 
+Data is sent using a customized ProtocolBuffer format.  
