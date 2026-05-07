@@ -4,10 +4,10 @@ On the level of the backend (data ingest layer), we need to be processing the da
 
 Since we are moving from sending grids over ProtocolBuffers to sending Zarr arrays over HTTP (which is faster, because we can take advantage of the compression used to store the data on the disk), we have to have some standard architecture:
 
-1.) Format: Always zarr v2.
-2.) Dtype: Use the smallest type that fits.
-3.) Compression: Blosc + bitshuffle (different for uint vs. float).
-4.) Chunk Shape: Enables a fast path to send raw bytes for each grid (1, nj, ni) or (nj, ni).
+1. Format: Always zarr v2.
+2. Dtype: Use the smallest type that fits.
+3. Compression: Blosc + bitshuffle (different for uint vs. float).
+4. Chunk Shape: Enables a fast path to send raw bytes for each grid (1, nj, ni) or (nj, ni).
 
 ## Model Forecast Grids
 
