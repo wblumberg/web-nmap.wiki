@@ -17,9 +17,9 @@ Frontend Tasklist:
 - [ ] Fix times in title so they are unique to each dataset (for example, mesoanalysis should only be hourly, while satellite is 5 min).
 - [ ] Design a basemap editor so the user can configure the underlying basemap (e.g., mercator/globe, add highways, locations, change county outlines, etc.)
 - [ ] Update active sources list to be more informative about the data products being plotted.
-- [ ] Revise the way that forecast grids get sent/received.  Right now we're still using the ProtocolBuffer, which is slow.  We could be doing this much faster by sending the compressed Zarr chunks over HTTP.
-- [ ] Fix bug where the frames get out of order (increasing time ordinal gets broken) when auto-updating occurs and we are looping.
-- [ ] Fix title source tag to be more human readable (instead of ECMWF_ENS, put ECMWF Ensemble).
+- [x] Revise the way that forecast grids get sent/received.  Right now we're still using the ProtocolBuffer, which is slow.  We could be doing this much faster by sending the compressed Zarr chunks over HTTP.
+- [x] Fix bug where the frames get out of order (increasing time ordinal gets broken) when auto-updating occurs and we are looping.
+- [x] Fix title source tag to be more human readable (instead of ECMWF_ENS, put ECMWF Ensemble).
 
 Backend Tasklist:
 - [x] Serve some surface meteorology data, with the ability to do binning/windowing of the dataset.
@@ -39,7 +39,7 @@ Backend Tasklist:
 - [ ] Add in SynopticAPI data source.
 - [ ] Add in VAD data source.
 - [ ] Add in aircraft recon data source.
-- [ ] Be able to serve more than one type of warning or watch per request.  This will help us compress product scripts.
+- [x] Be able to serve more than one type of warning or watch per request.  This will help us compress product scripts.
 
 Data Store Tasklist:
 - [x] Set up HREF processing scripts on MRI (as of 4/1/2026 href members are being stored, but href_ensemble isn't being created).
@@ -60,7 +60,7 @@ Data Store Tasklist:
 - [x] Set up ECMWF Ensemble to Zarr processing scripts and forward to meso.
 - [x] Set up GEFS Ensemble to Zarr processing scripts and forward to meso.
 - [x] Set up ingest of watch/warning and storage for serving via API.
-- [ ] Set up clean up and deletion of old data.
+- [x] Set up clean up and deletion of old data.
 - [x] Set up forwarding of HREF members to meso.
 - [ ] Simplify the ECMWF and GEFS ensemble domain so we can serve spaghetti contours without needing to download the whole dataset.
 - [ ] Set up more diagnostics for the mesoanalysis (e.g., frontogenesis, Theta, Theta-E)
@@ -68,4 +68,4 @@ Data Store Tasklist:
 - [ ] Ingest SynopticAPI observations into TimescaleDB along with others.
 
 Data sources not implemented:
-- VAD, aircraft recon, ACARS, FAA ASDI, scatterometers, SynopticAPI, RAOB, GOES-W, NCEP RRFS, NCEP GFS, REFS, Hourly HRRR, ECMWF IFS
+- VAD winds, aircraft recon, ACARS, FAA ASDI, MPING, scatterometer data, SynopticAPI, RAOB, GOES-W, NCEP RRFS, NCEP GFS, REFS, Hourly HRRR, ECMWF IFS
