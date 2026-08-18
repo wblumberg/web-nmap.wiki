@@ -16,7 +16,7 @@ Frontend Tasklist:
 - [x] Create a slider in the GUI to alter the loop speeds.
 - [ ] Fix times in title so they are unique to each dataset (for example, mesoanalysis should only be hourly, while satellite is 5 min).
 - [x] Design a basemap editor so the user can configure the underlying basemap (e.g., mercator/globe, add highways, locations, change county outlines, etc.)
-- [ ] Update active sources list to be more informative about the data products being plotted.
+- [x] Update active sources list to be more informative about the data products being plotted.
 - [x] Revise the way that forecast grids get sent/received.  Right now we're still using the ProtocolBuffer, which is slow.  We could be doing this much faster by sending the compressed Zarr chunks over HTTP.
 - [x] Fix bug where the frames get out of order (increasing time ordinal gets broken) when auto-updating occurs and we are looping.
 - [x] Fix title source tag to be more human readable (instead of ECMWF_ENS, put ECMWF Ensemble).
