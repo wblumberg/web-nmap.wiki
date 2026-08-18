@@ -15,7 +15,7 @@ Frontend Tasklist:
 - [ ] Enable the ability to label frames as "bad" so the looper skips them.
 - [x] Create a slider in the GUI to alter the loop speeds.
 - [ ] Fix times in title so they are unique to each dataset (for example, mesoanalysis should only be hourly, while satellite is 5 min).
-- [ ] Design a basemap editor so the user can configure the underlying basemap (e.g., mercator/globe, add highways, locations, change county outlines, etc.)
+- [x] Design a basemap editor so the user can configure the underlying basemap (e.g., mercator/globe, add highways, locations, change county outlines, etc.)
 - [ ] Update active sources list to be more informative about the data products being plotted.
 - [x] Revise the way that forecast grids get sent/received.  Right now we're still using the ProtocolBuffer, which is slow.  We could be doing this much faster by sending the compressed Zarr chunks over HTTP.
 - [x] Fix bug where the frames get out of order (increasing time ordinal gets broken) when auto-updating occurs and we are looping.
@@ -33,12 +33,12 @@ Backend Tasklist:
 - [x] Experiment with Parquet for serving point data.
 - [x] Find out how to store GOES data in one Zarr data and serve channels and products from it (e.g., Ch2, Ch8, Ch13, CAPE, etc. at a single time stamp).  
 - [x] Figure out how to store MRMS data in one Zarr data per time and serve products from it as individual grids (e.g., RALA, MESH, POSH, RotTrack).
-- [ ] Set up backend to serve metadata about each data source to the frontend. For example, a description of the data source, the default number of data frames to show when you load it into the timeline (2 days?) and how many data frames are automatically selected for the loop (10 frames or all?).  Also time matching rules?
-- [ ] Figure out how to serve VAD profiles to the frontend.  How should I store these profiles?  Parquet?  How should I interpolate them?
-- [ ] Find out how to serve a contour for spaghetti plots.
+- [x] Set up backend to serve metadata about each data source to the frontend. For example, a description of the data source, the default number of data frames to show when you load it into the timeline (2 days?) and how many data frames are automatically selected for the loop (10 frames or all?).  Also time matching rules?
+- [x] Figure out how to serve VAD profiles to the frontend.  How should I store these profiles?  Parquet?  How should I interpolate them?
+- [x] Find out how to serve a contour for spaghetti plots.
 - [ ] Add in SynopticAPI data source.
-- [ ] Add in VAD data source.
-- [ ] Add in aircraft recon data source.
+- [x] Add in VAD data source.
+- [x] Add in aircraft recon data source.
 - [x] Be able to serve more than one type of warning or watch per request.  This will help us compress product scripts.
 
 Data Store Tasklist:
@@ -62,10 +62,10 @@ Data Store Tasklist:
 - [x] Set up ingest of watch/warning and storage for serving via API.
 - [x] Set up clean up and deletion of old data.
 - [x] Set up forwarding of HREF members to meso.
-- [ ] Simplify the ECMWF and GEFS ensemble domain so we can serve spaghetti contours without needing to download the whole dataset.
+- [x] Simplify the ECMWF and GEFS ensemble domain so we can serve spaghetti contours without needing to download the whole dataset.
 - [ ] Set up more diagnostics for the mesoanalysis (e.g., frontogenesis, Theta, Theta-E)
-- [ ] Figure out kerchunk and icechunk to create Zarr stores of ECMWF members so I'm not dependent upon Dynamical.org.
+- [x] Figure out kerchunk and icechunk to create Zarr stores of ECMWF members so I'm not dependent upon Dynamical.org.
 - [ ] Ingest SynopticAPI observations into TimescaleDB along with others.
 
 Data sources not implemented:
-- VAD winds, aircraft recon, ACARS, FAA ASDI, MPING, scatterometer data, SynopticAPI, RAOB, GOES-W, NCEP RRFS, NCEP GFS, REFS, Hourly HRRR, ECMWF IFS
+- ACARS, MPING, scatterometer data, SynopticAPI, RAOB, NCEP RRFS, NCEP GFS, REFS, Hourly HRRR, ECMWF IFS
